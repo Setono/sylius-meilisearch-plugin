@@ -614,7 +614,7 @@ symfony console setono:sylius-meilisearch:index --wait
 symfony serve
 ```
 
-Use `symfony console` rather than `bin/console`: loading fixtures and indexing both write to Meilisearch, and only the Symfony CLI knows the random port the compose stack is on.
+Use `symfony console` rather than `bin/console` for **every** command here, including ones that never touch Meilisearch (`assets:install`, `lint:container`): only the Symfony CLI knows the random port the compose stack is on, and the URL is baked in when the container is compiled — so a single plain `bin/console` can leave the app pointing at `localhost:7700` for everything that follows.
 
 ### Running the end-to-end tests
 
