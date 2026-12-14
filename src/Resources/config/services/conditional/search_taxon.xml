@@ -11,6 +11,7 @@
             <argument type="service" id="sylius.context.locale"/>
 
             <tag name="kernel.event_subscriber"/>
+            <tag name="kernel.reset" method="reset"/>
         </service>
     </services>
 </container>
