@@ -4,6 +4,8 @@ declare(strict_types=1);
 
 namespace Setono\SyliusMeilisearchPlugin\Tests\Functional;
 
+use Setono\SyliusMeilisearchPlugin\Config\IndexRegistryInterface;
+use Setono\SyliusMeilisearchPlugin\Document\Metadata\Facet;
 use Setono\SyliusMeilisearchPlugin\Engine\SearchEngine;
 use Setono\SyliusMeilisearchPlugin\Engine\SearchRequest;
 
@@ -71,5 +73,31 @@ final class SearchTest extends FunctionalTestCase
 
         self::assertSame(1, $result->totalHits);
         self::assertCount(4, $result->facetDistribution['brand']);
+    }
+
+    public function testItRequiresEverySelectedValueOfAMatchAllFacet(): void
+    {
+        /** @var IndexRegistryInterface $indexRegistry */
+        $indexRegistry = self::getContainer()->get('setono_sylius_meilisearch.config.index_registry');
+        $metadata = $indexRegistry->get('products')->metadata();
+
+        /** @var SearchEngine $searchEngine */
+        $searchEngine = self::getContainer()->get(SearchEngine::class);
+
+        // All 8 jeans are in "Jeans", half of them in "Jeans > Men" and the other half in "Jeans > Women"
+        $searchRequest = new SearchRequest('jeans', ['taxons' => ['Jeans', 'Jeans > Men']]);
+
+        $matchAny = $searchEngine->execute($searchRequest);
+        self::assertSame(8, $matchAny->totalHits);
+        self::assertSame(4, $matchAny->facetDistribution['taxons']->getValueCount('Jeans > Women'));
+
+        $metadata->facetableAttributes['taxons'] = new Facet('taxons', 'array', matchAllValues: true);
+
+        $matchAll = $searchEngine->execute($searchRequest);
+        self::assertSame(4, $matchAll->totalHits);
+
+        // "Jeans > Women" is gone: selecting it as well would leave no results
+        self::assertSame(['Jeans', 'Jeans > Men'], $matchAll->facetDistribution['taxons']->getValues());
+        self::assertSame(4, $matchAll->facetDistribution['taxons']->getValueCount('Jeans'));
     }
 }

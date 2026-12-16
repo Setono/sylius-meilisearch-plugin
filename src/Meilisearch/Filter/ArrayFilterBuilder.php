@@ -31,7 +31,7 @@ final class ArrayFilterBuilder implements FilterBuilderInterface
                 continue;
             }
 
-            $queries[] = '(' . implode(' OR ', $query) . ')';
+            $queries[] = '(' . implode($facet->matchAllValues ? ' AND ' : ' OR ', $query) . ')';
         }
 
         return $queries;

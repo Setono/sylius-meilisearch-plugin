@@ -29,6 +29,8 @@ abstract class IndexableSubject implements IndexableSubjectInterface
 
     protected int $facetPosition = 0;
 
+    protected bool $matchAllValues = false;
+
     public function getId(): ?int
     {
         return $this->id;
@@ -106,5 +108,15 @@ abstract class IndexableSubject implements IndexableSubjectInterface
     public function setFacetPosition(int $facetPosition): void
     {
         $this->facetPosition = $facetPosition;
+    }
+
+    public function isMatchAllValues(): bool
+    {
+        return $this->matchAllValues;
+    }
+
+    public function setMatchAllValues(bool $matchAllValues): void
+    {
+        $this->matchAllValues = $matchAllValues;
     }
 }

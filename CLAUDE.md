@@ -87,7 +87,7 @@ The `IndexableAttribute`/`IndexableOption` resources (Synonym-style admin stack,
 
 ### Search side
 
-`Engine\SearchEngine` runs Meilisearch multi-search queries (one for hits, one per facet for full facet distribution) and produces `SearchResult`/`FacetDistribution`/`FacetValues`. Filter forms are built by `Form\Builder\SearchFormBuilder` plus per-attribute `FilterFormBuilder` implementations; facet value ordering is pluggable via `Form\Builder\Sorter` (e.g. `SizeSorter`). The autocomplete UI is wired through `Twig\AutocompleteExtension`/`AutocompleteRuntime` using the search-only API key.
+`Engine\SearchEngine` runs Meilisearch multi-search queries (one for hits, plus one per facet with an active selection, which leaves that facet's own filter out so its other values keep their counts) and produces `SearchResult`/`FacetDistribution`/`FacetValues`. Filter forms are built by `Form\Builder\SearchFormBuilder` plus per-attribute `FilterFormBuilder` implementations; facet value ordering is pluggable via `Form\Builder\Sorter` (e.g. `SizeSorter`). `Facet->matchAllValues` (array facets only) joins a facet's selected values with AND instead of OR, and such a facet must not get the sub-query: its counts have to include its own filter, or it offers values that lead to no results. The autocomplete UI is wired through `Twig\AutocompleteExtension`/`AutocompleteRuntime` using the search-only API key.
 
 ### Static analysis specifics
 

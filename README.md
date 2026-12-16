@@ -249,6 +249,11 @@ class Product extends Document
     #[Sortable(direction: Sortable::ASC)]       // offered as a sort option
     public ?float $price = null;
 
+    /** @var list<string> */
+    #[Facetable(matchAllValues: true)]          // only show products that have every selected value
+    #[MapProductAttribute(['features'])]
+    public array $features = [];
+
     #[Filterable]                               // filterable in queries, but not shown as a facet
     public array $taxonCodes = [];
 
@@ -516,6 +521,14 @@ roles:
 - **Filterable** — the field can be used in Meilisearch filters
 - **Facetable** — the field is rendered as a filter with counts on the search page (and taxon pages).
   A facetable field is always filterable as well
+
+A filter shows the products that have **at least one** of the values the shopper selects in it. Check
+**Require all selected values** on a facetable row to show only the products that have **every** one of them,
+so each extra value narrows the result (e.g. a camera that is both heated and has a microphone). The counts
+follow along: the filter then only offers the values that the remaining products have. Use it for attributes
+where a product can have several values. Where a product only has one, selecting two gives no results. It has no
+effect on single checkboxes and ranges. Facets declared in code have the same setting:
+`#[Facetable(matchAllValues: true)]`.
 
 The resulting document fields are named `attr_<code>` for attributes and `opt_<code>` for options
 (e.g. `attr_color`, `opt_t_shirt_size`), so they can never collide with the declared fields of your

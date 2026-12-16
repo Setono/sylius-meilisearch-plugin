@@ -143,7 +143,12 @@ final class IndexableSubjectMetadataSubscriber implements EventSubscriberInterfa
                     $code,
                 ));
             } else {
-                $metadata->facetableAttributes[$name] = new Facet($name, $fieldType, $row->getFacetPosition());
+                $metadata->facetableAttributes[$name] = new Facet(
+                    $name,
+                    $fieldType,
+                    $row->getFacetPosition(),
+                    matchAllValues: $row->isMatchAllValues(),
+                );
             }
         }
     }

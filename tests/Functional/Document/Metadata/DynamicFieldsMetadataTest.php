@@ -52,13 +52,16 @@ final class DynamicFieldsMetadataTest extends KernelTestCase
             self::configure(self::attributeRow($attributeRepository, 'color'), facetable: true),
             self::configure(self::attributeRow($attributeRepository, 'eco_friendly'), facetable: true),
             self::configure(self::attributeRow($attributeRepository, 'production_date'), searchable: true),
-            self::configure(self::optionRow($optionRepository, 'dress_size'), facetable: true),
+            self::configure(self::optionRow($optionRepository, 'dress_size'), facetable: true, matchAllValues: true),
         ];
 
         foreach ($rows as $row) {
             $manager->persist($row);
         }
         $manager->flush();
+
+        // the metadata must come from the stored rows, not from the instances above
+        $manager->clear();
 
         try {
             /** @var IndexRegistryInterface $indexRegistry */
@@ -68,10 +71,12 @@ final class DynamicFieldsMetadataTest extends KernelTestCase
 
             self::assertArrayHasKey('attr_color', $metadata->facetableAttributes);
             self::assertSame('array', $metadata->facetableAttributes['attr_color']->type);
+            self::assertFalse($metadata->facetableAttributes['attr_color']->matchAllValues);
             self::assertArrayHasKey('attr_eco_friendly', $metadata->facetableAttributes);
             self::assertSame('bool', $metadata->facetableAttributes['attr_eco_friendly']->type);
             self::assertArrayHasKey('opt_dress_size', $metadata->facetableAttributes);
             self::assertSame('array', $metadata->facetableAttributes['opt_dress_size']->type);
+            self::assertTrue($metadata->facetableAttributes['opt_dress_size']->matchAllValues);
 
             // a facetable field must also be filterable
             self::assertContains('attr_color', $metadata->getFilterableAttributeNames());
@@ -94,7 +99,9 @@ final class DynamicFieldsMetadataTest extends KernelTestCase
             self::assertSame([], $indexRegistry->get('taxons')->metadata()->dynamicFields);
         } finally {
             foreach ($rows as $row) {
-                $manager->remove($row);
+                $storedRow = $manager->find($row::class, $row->getId());
+                self::assertNotNull($storedRow);
+                $manager->remove($storedRow);
             }
             $manager->flush();
         }
@@ -139,9 +146,11 @@ final class DynamicFieldsMetadataTest extends KernelTestCase
         IndexableSubject $row,
         bool $searchable = false,
         bool $facetable = false,
+        bool $matchAllValues = false,
     ): IndexableSubject {
         $row->setSearchable($searchable);
         $row->setFacetable($facetable);
+        $row->setMatchAllValues($matchAllValues);
         $row->addIndex('products');
         $row->setEnabled(true);
 

@@ -16,6 +16,7 @@
         <field name="filterable" type="boolean"/>
         <field name="facetable" type="boolean"/>
         <field name="facetPosition" type="integer" column="facet_position"/>
+        <field name="matchAllValues" type="boolean" column="match_all_values"/>
         <field name="enabled" type="boolean"/>
 
         <field name="createdAt" type="datetime">

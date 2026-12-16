@@ -71,6 +71,25 @@ final class IndexableSubjectMetadataSubscriberTest extends TestCase
     /**
      * @test
      */
+    public function it_passes_on_whether_a_facet_matches_all_values(): void
+    {
+        $matchAll = $this->attribute('feature', 'json', facetable: true);
+        $matchAll->setMatchAllValues(true);
+
+        $metadata = new Metadata(ProductDocument::class);
+
+        $this->subscriber(
+            attributes: [$matchAll, $this->attribute('color', 'json', facetable: true)],
+            options: [],
+        )->onMetadataCreated(new MetadataCreated($metadata, self::index()));
+
+        self::assertTrue($metadata->facetableAttributes['attr_feature']->matchAllValues);
+        self::assertFalse($metadata->facetableAttributes['attr_color']->matchAllValues);
+    }
+
+    /**
+     * @test
+     */
     public function it_coerces_storage_types(): void
     {
         $metadata = new Metadata(ProductDocument::class);
