@@ -49,7 +49,7 @@ final class DynamicFieldsMetadataTest extends KernelTestCase
         // these attributes/options are defined in the test app's fixtures (see _sylius.yaml):
         // color is a multi select, eco_friendly a checkbox and production_date a date
         $rows = [
-            self::configure(self::attributeRow($attributeRepository, 'color'), facetable: true),
+            self::configure(self::attributeRow($attributeRepository, 'color'), facetable: true, matchAllValues: true),
             self::configure(self::attributeRow($attributeRepository, 'eco_friendly'), facetable: true),
             self::configure(self::attributeRow($attributeRepository, 'production_date'), searchable: true),
             self::configure(self::optionRow($optionRepository, 'dress_size'), facetable: true, matchAllValues: true),
@@ -71,7 +71,7 @@ final class DynamicFieldsMetadataTest extends KernelTestCase
 
             self::assertArrayHasKey('attr_color', $metadata->facetableAttributes);
             self::assertSame('array', $metadata->facetableAttributes['attr_color']->type);
-            self::assertFalse($metadata->facetableAttributes['attr_color']->matchAllValues);
+            self::assertTrue($metadata->facetableAttributes['attr_color']->matchAllValues);
             self::assertArrayHasKey('attr_eco_friendly', $metadata->facetableAttributes);
             self::assertSame('bool', $metadata->facetableAttributes['attr_eco_friendly']->type);
             self::assertArrayHasKey('opt_dress_size', $metadata->facetableAttributes);
