@@ -10,7 +10,7 @@ setono_sylius_meilisearch:
             filterable: 'Filterbar'
             filterable_help: 'Feld kann in Meilisearch-Filtern verwendet werden'
             indexes: 'Indexe'
-            match_all_values: 'Alle ausgewählten Werte erfordern'
+            match_all_values: 'Alle ausgewählten Werte voraussetzen'
             match_all_values_help: 'Nur Produkte anzeigen, die alle im Filter ausgewählten Werte haben, statt mindestens einen davon. Sinnvoll, wenn ein Produkt mehrere Werte haben kann'
             searchable: 'Durchsuchbar'
             searchable_help: 'Suchanfragen mit den Werten des Feldes abgleichen'
