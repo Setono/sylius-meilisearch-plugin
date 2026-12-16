@@ -80,6 +80,12 @@ final class MultiSearchBuilder implements MultiSearchBuilderInterface
                 continue;
             }
 
+            // Selecting one more value of a match-all facet narrows the result set, so its counts must
+            // include its own filter: the main query already has them.
+            if ($facet->matchAllValues) {
+                continue;
+            }
+
             /** @var array<string, mixed> $filteredFacets */
             $filteredFacets = array_filter($filters, static fn ($key) => $key !== $facet->name, \ARRAY_FILTER_USE_KEY);
 

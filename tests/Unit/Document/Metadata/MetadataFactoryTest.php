@@ -38,6 +38,9 @@ final class MetadataFactoryTest extends TestCase
         self::assertCount(4, $metadata->facetableAttributes);
         self::assertArrayHasKey('size', $metadata->facetableAttributes);
         self::assertArrayHasKey('price', $metadata->facetableAttributes);
+        self::assertTrue($metadata->facetableAttributes['collection']->matchAllValues);
+        self::assertFalse($metadata->facetableAttributes['brand']->matchAllValues);
+        self::assertSame(0, $metadata->facetableAttributes['brand']->position);
 
         self::assertCount(1, $metadata->searchableAttributes);
         self::assertArrayHasKey('name', $metadata->searchableAttributes);

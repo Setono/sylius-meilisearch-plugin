@@ -56,6 +56,7 @@ final class MultiSearchBuilderTest extends TestCase
         $metadata = new Metadata(ProductDocument::class);
         $metadata->sortableAttributes['createdAt'] = new Sortable('createdAt');
         $metadata->sortableAttributes['price'] = new Sortable('price', SortableAttribute::ASC);
+        $metadata->facetableAttributes['feature'] = new Facet('feature', 'array', matchAllValues: true);
         $metadata->facetableAttributes['brand'] = new Facet('brand', 'array');
         $metadata->facetableAttributes['onSale'] = new Facet('onSale', 'bool');
 
@@ -129,7 +130,7 @@ final class MultiSearchBuilderTest extends TestCase
 
         self::assertCount(1, $queries);
         // The main query still requests every facet, so all facet counts are populated for free
-        self::assertSame(['brand', 'onSale'], $queries[0]->toArray()['facets'] ?? null);
+        self::assertSame(['feature', 'brand', 'onSale'], $queries[0]->toArray()['facets'] ?? null);
     }
 
     /**
@@ -145,6 +146,20 @@ final class MultiSearchBuilderTest extends TestCase
         // main query + exactly one sub-query, for the selected "brand" facet only
         self::assertCount(2, $queries);
         self::assertSame(['brand'], $queries[1]->toArray()['facets'] ?? null);
+    }
+
+    /**
+     * @test
+     */
+    public function it_does_not_issue_a_sub_query_for_a_match_all_facet(): void
+    {
+        $queries = $this->createBuilder()->build(
+            $this->createIndex(),
+            new SearchRequest('query', ['feature' => ['heated'], 'onSale' => '1']),
+        );
+
+        self::assertCount(2, $queries);
+        self::assertSame(['onSale'], $queries[1]->toArray()['facets'] ?? null);
     }
 
     /**

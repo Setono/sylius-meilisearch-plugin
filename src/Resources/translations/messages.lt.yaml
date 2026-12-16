@@ -10,6 +10,8 @@ setono_sylius_meilisearch:
             filterable: 'Filtruojamas'
             filterable_help: 'Leisti lauką Meilisearch filtruose'
             indexes: 'Indeksai'
+            match_all_values: 'Reikalauti visų pasirinktų reikšmių'
+            match_all_values_help: 'Rodyti tik produktus, turinčius visas filtre pasirinktas reikšmes, o ne bent vieną iš jų. Naudokite, kai produktas gali turėti kelias reikšmes'
             searchable: 'Ieškomas'
             searchable_help: 'Atitikti paieškos užklausas su lauko reikšmėmis'
         indexable_attribute:

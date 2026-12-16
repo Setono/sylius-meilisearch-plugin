@@ -88,6 +88,7 @@ final class MetadataFactory implements MetadataFactoryInterface, ResetInterface
                     self::getFacetType($attributesAware),
                     $attribute->position,
                     $attribute->sorter ?? null,
+                    $attribute->matchAllValues,
                 );
             }
 

@@ -14,8 +14,13 @@ final class Facetable extends Filterable
      *   tagged "setono_sylius_meilisearch.filter_values_sorter" (autoconfiguration adds the tag to
      *   every Form\Builder\Sorter\FilterValuesSorterInterface implementation). The shipped
      *   SizeSorter is registered under its FQCN, so `sorter: SizeSorter::class` works out of the box.
+     * @param bool $matchAllValues Whether a document must have every value selected in the facet to match,
+     *   instead of at least one of them. Only applies to array facets
      */
-    public function __construct(public readonly int $position = 0, public readonly ?string $sorter = null)
-    {
+    public function __construct(
+        public readonly int $position = 0,
+        public readonly ?string $sorter = null,
+        public readonly bool $matchAllValues = false,
+    ) {
     }
 }

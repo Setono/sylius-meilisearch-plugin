@@ -31,7 +31,7 @@ final class Document extends BaseDocument
     public array $taxons = [];
 
     /** @var list<string> */
-    #[Facetable]
+    #[Facetable(matchAllValues: true)]
     #[MapProductAttribute(['t_shirt_collection', 'dress_collection'])]
     public array $collection = [];
 

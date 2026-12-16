@@ -10,6 +10,8 @@ setono_sylius_meilisearch:
             filterable: 'Filtrowalny'
             filterable_help: 'Zezwól na użycie pola w filtrach Meilisearch'
             indexes: 'Indeksy'
+            match_all_values: 'Wymagaj wszystkich wybranych wartości'
+            match_all_values_help: 'Pokaż tylko produkty, które mają wszystkie wartości wybrane w filtrze, zamiast co najmniej jednej z nich. Użyj, gdy produkt może mieć kilka wartości'
             searchable: 'Przeszukiwalny'
             searchable_help: 'Dopasuj zapytania do wartości pola'
         indexable_attribute:

@@ -47,4 +47,11 @@ interface IndexableSubjectInterface extends ResourceInterface, ToggleableInterfa
     public function getFacetPosition(): int;
 
     public function setFacetPosition(int $facetPosition): void;
+
+    /**
+     * Whether a product must have every value selected in the facet to match, instead of at least one of them
+     */
+    public function isMatchAllValues(): bool;
+
+    public function setMatchAllValues(bool $matchAllValues): void;
 }

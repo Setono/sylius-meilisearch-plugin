@@ -10,6 +10,8 @@ setono_sylius_meilisearch:
             filterable: 'Filtrerbar'
             filterable_help: 'Tillad feltet i Meilisearch-filtre'
             indexes: 'Indekser'
+            match_all_values: 'Kræv alle valgte værdier'
+            match_all_values_help: 'Vis kun produkter, der har alle de værdier, der er valgt i filteret, i stedet for mindst én af dem. Brug det, når et produkt kan have flere værdier'
             searchable: 'Søgbar'
             searchable_help: 'Match søgninger mod feltets værdier'
         indexable_attribute:

@@ -40,6 +40,11 @@ abstract class IndexableSubjectType extends AbstractResourceType
                 'required' => false,
                 'empty_data' => '0',
             ])
+            ->add('matchAllValues', CheckboxType::class, [
+                'label' => 'setono_sylius_meilisearch.form.indexable.match_all_values',
+                'help' => 'setono_sylius_meilisearch.form.indexable.match_all_values_help',
+                'required' => false,
+            ])
             ->add('indexes', IndexChoiceType::class, [
                 'multiple' => true,
                 'expanded' => true,

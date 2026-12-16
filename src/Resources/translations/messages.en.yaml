@@ -10,6 +10,8 @@ setono_sylius_meilisearch:
             filterable: 'Filterable'
             filterable_help: 'Allow the field to be used in Meilisearch filters'
             indexes: 'Indexes'
+            match_all_values: 'Require all selected values'
+            match_all_values_help: 'Only show products that have every value selected in the filter, instead of at least one of them. Use it when a product can have several values'
             searchable: 'Searchable'
             searchable_help: 'Match search queries against the values of the field'
         indexable_attribute:
