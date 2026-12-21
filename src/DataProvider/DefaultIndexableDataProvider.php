@@ -4,9 +4,9 @@ declare(strict_types=1);
 
 namespace Setono\SyliusMeilisearchPlugin\DataProvider;
 
+use Doctrine\ORM\AbstractQuery;
 use Doctrine\ORM\QueryBuilder;
 use Doctrine\Persistence\ManagerRegistry;
-use DoctrineBatchUtils\BatchProcessing\SelectBatchIteratorAggregate;
 use Psr\EventDispatcher\EventDispatcherInterface;
 use Setono\Doctrine\ORMTrait;
 use Setono\SyliusMeilisearchPlugin\Config\Index;
@@ -29,12 +29,15 @@ final class DefaultIndexableDataProvider implements IndexableDataProviderInterfa
      */
     public function getIds(string $entity, Index $index): \Generator
     {
-        $qb = $this->createQueryBuilder($entity, $index);
+        /** @var iterable<array{id: string|int}> $rows */
+        $rows = $this->createQueryBuilder($entity, $index)
+            ->getQuery()
+            ->toIterable(hydrationMode: AbstractQuery::HYDRATE_SCALAR)
+        ;
 
-        /** @var SelectBatchIteratorAggregate<array-key, string|int> $batch */
-        $batch = SelectBatchIteratorAggregate::fromQuery($qb->getQuery(), 100);
-
-        yield from $batch;
+        foreach ($rows as $row) {
+            yield $row['id'];
+        }
     }
 
     public function containsId(string $entity, Index $index, int|string $id): bool

@@ -41,7 +41,8 @@ final class DefaultIndexableDataProviderTest extends KernelTestCase
         }
 
         self::assertNotEmpty($ids, 'Expected the fixtures to contain at least one indexable product');
-        $id = (int) reset($ids);
+        $id = $ids[0];
+        self::assertIsInt($id);
 
         // getIds() yielded it, so containsId() must too — this is the invariant that keeps a full
         // reindex and an incremental update in agreement.
@@ -59,6 +60,65 @@ final class DefaultIndexableDataProviderTest extends KernelTestCase
         } finally {
             $this->setEnabled($manager, $entityClass, $id, true);
         }
+    }
+
+    /**
+     * The products are joined to their variants by the stock filter, so a product with several variants
+     * must still be yielded once.
+     *
+     * @test
+     */
+    public function it_yields_the_id_of_every_contained_entity_once(): void
+    {
+        self::bootKernel(['environment' => 'test', 'debug' => true]);
+        $container = self::getContainer();
+
+        /** @var IndexRegistryInterface $indexRegistry */
+        $indexRegistry = $container->get('setono_sylius_meilisearch.config.index_registry');
+        $index = $indexRegistry->get('products');
+
+        $dataProvider = $index->dataProvider();
+        $entityClass = $index->entities[0];
+        $manager = $this->getManager($container->get('doctrine'), $entityClass);
+
+        $disabledId = $this->getFirstEntityId($manager, $entityClass);
+        $this->setEnabled($manager, $entityClass, $disabledId, false);
+
+        try {
+            $ids = [];
+            foreach ($dataProvider->getIds($entityClass, $index) as $providedId) {
+                $ids[] = $providedId;
+            }
+
+            $expected = [];
+            foreach ($manager->getRepository($entityClass)->findAll() as $entity) {
+                $entityId = $entity->getId();
+                self::assertNotNull($entityId);
+
+                if ($dataProvider->containsId($entityClass, $index, $entityId)) {
+                    $expected[] = $entityId;
+                }
+            }
+
+            sort($ids);
+            sort($expected);
+
+            self::assertNotContains($disabledId, $ids);
+            self::assertSame($expected, $ids);
+        } finally {
+            $this->setEnabled($manager, $entityClass, $disabledId, true);
+        }
+    }
+
+    /**
+     * @param class-string $entityClass
+     */
+    private function getFirstEntityId(EntityManagerInterface $manager, string $entityClass): int
+    {
+        $id = $manager->createQuery(sprintf('SELECT MIN(o.id) FROM %s o', $entityClass))->getSingleScalarResult();
+        self::assertIsNumeric($id);
+
+        return (int) $id;
     }
 
     /**
