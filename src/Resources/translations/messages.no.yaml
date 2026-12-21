@@ -20,46 +20,46 @@ setono_sylius_meilisearch:
             option: 'Alternativ'
         search:
             facet:
-                color: Color
-                on_sale: On sale (%count%)
-                price: Price
-                size: Size
-                taxons: Category
+                color: Farge
+                on_sale: På salg (%count%)
+                price: Pris
+                size: Størrelse
+                taxons: Kategori
             loading: 'Laster resultater…'
             no_results:
                 body: 'Prøv å søke etter noe annet'
                 header: 'Ingen resultater funnet'
             pagination:
                 label: 'Paginering'
-                next: Next
-                previous: Previous
-            q_placeholder: Search...
+                next: Neste
+                previous: Forrige
+            q_placeholder: Søk...
             range:
                 max: 'Maks'
                 min: 'Min'
             results_count: '{0}%count% resultater|{1}%count% resultat|]1,Inf[ %count% resultater'
             sorting:
                 createdAt:
-                    asc: "Oldest"
-                    desc: "Newest"
+                    asc: "Eldst"
+                    desc: "Nyest"
                 discount:
-                    asc: "Discount: low to high"
-                    desc: "Discount: high to low"
-                placeholder: Sort by...
+                    asc: "Rabatt: lav til høy"
+                    desc: "Rabatt: høy til lav"
+                placeholder: Sorter etter...
                 popularity:
-                    asc: "Least popular"
-                    desc: "Most popular"
+                    asc: "Minst populær"
+                    desc: "Mest populær"
                 price:
-                    asc: "Price: low to high"
-                    desc: "Price: high to low"
+                    asc: "Pris: lav til høy"
+                    desc: "Pris: høy til lav"
         synonym:
             direction:
-                label: Direction
-                one_way: One way
-                two_way: Two way
-            indexes: Indexes
+                label: Retning
+                one_way: Enveis
+                two_way: Toveis
+            indexes: Indekser
             synonym: Synonym
-            term: Term
+            term: Søkeord
     menu:
         admin:
             main:
@@ -68,7 +68,7 @@ setono_sylius_meilisearch:
                     indexable_attributes: 'Indekserte attributter'
                     indexable_options: 'Indekserte alternativer'
                     status: 'Status'
-                    synonyms: Synonyms
+                    synonyms: Synonymer
     ui:
         details: 'Detaljer'
         duration: 'Varighet'
@@ -78,38 +78,38 @@ setono_sylius_meilisearch:
         index_uid: 'Indeks-uid'
         indexable_attribute_header: 'Indekserte attributter'
         indexable_attribute_help: |
-            <h4>Indexed attributes</h4>
-            <p>Choose which product attributes are sent to Meilisearch and how they can be used:</p>
+            <h4>Indekserte attributter</h4>
+            <p>Velg hvilke produktattributter som sendes til Meilisearch, og hvordan de kan brukes:</p>
             <ul>
-                <li><strong>Searchable</strong>: the search query matches against the values of the attribute.</li>
-                <li><strong>Filterable</strong>: the field can be used in filters.</li>
-                <li><strong>Facetable</strong>: the field is shown as a filter with counts on the search page. A facetable field is always filterable as well.</li>
+                <li><strong>Søkbar</strong>: søket matches mot verdiene i attributtet.</li>
+                <li><strong>Filtrerbar</strong>: feltet kan brukes i filtre.</li>
+                <li><strong>Fasetterbar</strong>: feltet vises som filter med antall på søkesiden. Et fasetterbart felt er alltid også filtrerbart.</li>
             </ul>
-            <p>The configuration applies per index, so you can e.g. include an attribute in your main product index while leaving another index untouched.</p>
-            <p>Saving automatically updates the index settings and reindexes the affected indexes. Note that date attributes cannot be shown as facets.</p>
+            <p>Innstillingene gjelder per indeks, så du kan for eksempel ta med et attributt i hovedindeksen for produkter uten å endre en annen indeks.</p>
+            <p>Når du lagrer, oppdateres indeksinnstillingene automatisk, og de berørte indeksene indekseres på nytt. Merk at datoattributter ikke kan vises som fasetter.</p>
         indexable_attribute_subheader: 'Konfigurer hvilke produktattributter som indekseres'
         indexable_option_header: 'Indekserte alternativer'
         indexable_option_help: |
-            <h4>Indexed options</h4>
-            <p>Choose which product options are sent to Meilisearch and how they can be used:</p>
+            <h4>Indekserte alternativer</h4>
+            <p>Velg hvilke produktalternativer som sendes til Meilisearch, og hvordan de kan brukes:</p>
             <ul>
-                <li><strong>Searchable</strong>: the search query matches against the option values of the product's variants.</li>
-                <li><strong>Filterable</strong>: the field can be used in filters.</li>
-                <li><strong>Facetable</strong>: the field is shown as a filter with counts on the search page. A facetable field is always filterable as well.</li>
+                <li><strong>Søkbar</strong>: søket matches mot alternativverdiene til produktets varianter.</li>
+                <li><strong>Filtrerbar</strong>: feltet kan brukes i filtre.</li>
+                <li><strong>Fasetterbar</strong>: feltet vises som filter med antall på søkesiden. Et fasetterbart felt er alltid også filtrerbart.</li>
             </ul>
-            <p>The configuration applies per index, so you can e.g. include an option in your main product index while leaving another index untouched.</p>
-            <p>Saving automatically updates the index settings and reindexes the affected indexes.</p>
+            <p>Innstillingene gjelder per indeks, så du kan for eksempel ta med et alternativ i hovedindeksen for produkter uten å endre en annen indeks.</p>
+            <p>Når du lagrer, oppdateres indeksinnstillingene automatisk, og de berørte indeksene indekseres på nytt.</p>
         indexable_option_subheader: 'Konfigurer hvilke produktalternativer som indekseres'
-        indexes: Indexes
+        indexes: Indekser
         is_indexing: 'Indekserer'
         last_update: 'Siste oppdatering'
         missing_on_server: 'Mangler på serveren'
-        no_indexes: No indexes
+        no_indexes: Ingen indekser
         number_of_documents: 'Dokumenter'
-        search: Search
-        search_placeholder: Search...
-        search_results_for: 'Search results for'
-        search_term_and_synonym: 'Search term and synonym'
+        search: Søk
+        search_placeholder: Søk...
+        search_results_for: 'Søkeresultater for'
+        search_term_and_synonym: 'Søkeord og synonym'
         server_available: 'Server tilgjengelig'
         server_unavailable: 'Server utilgjengelig'
         server_unreachable: 'Meilisearch-serveren kunne ikke nås. Sjekk at den kjører, og at de konfigurerte påloggingsopplysningene er riktige.'
@@ -117,19 +117,19 @@ setono_sylius_meilisearch:
         status_header: 'Meilisearch-status'
         status_subheader: 'Serverinformasjon og oppgaver fra Meilisearch-serveren'
         synonym: Synonym
-        synonym_header: Synonyms
+        synonym_header: Synonymer
         synonym_help: |
-            <h4>Understanding synonyms</h4>
-            <p>Synonyms are words or phrases that have the same or similar meaning. For example, if you add the synonym "jacket" to the term "coat", then when a user searches for "coat", the search results will include results matching "jacket".</p>
-            <p>If the direction is "one way", then the synonym will only work in one direction. For example, if the term is "coat" and the synonym is "jacket", then when a user searches for "coat", the search results will include results matching "jacket". However, if the direction is "two way", then the synonym will work in both directions. For example when a user searches for "jacket", the search results will include results matching "coat", and when a user searches for "coat", the search results will include results matching "jacket".</p>
-        synonym_subheader: Manage synonyms
-        synonyms: Synonyms
+            <h4>Slik fungerer synonymer</h4>
+            <p>Synonymer er ord eller uttrykk som betyr det samme eller omtrent det samme. Hvis du for eksempel legger til synonymet "jakke" for søkeordet "frakk", vil søkeresultatene også inneholde treff på "jakke" når en bruker søker etter "frakk".</p>
+            <p>Hvis retningen er "enveis", virker synonymet bare i én retning. Hvis søkeordet for eksempel er "frakk" og synonymet er "jakke", vil søkeresultatene også inneholde treff på "jakke" når en bruker søker etter "frakk". Hvis retningen derimot er "toveis", virker synonymet i begge retninger. Når en bruker for eksempel søker etter "jakke", vil søkeresultatene også inneholde treff på "frakk", og når en bruker søker etter "frakk", vil søkeresultatene også inneholde treff på "jakke".</p>
+        synonym_subheader: Administrer synonymer
+        synonyms: Synonymer
         task_status:
             canceled: 'Avbrutt'
             enqueued: 'I kø'
             failed: 'Mislykket'
             processing: 'Behandles'
             succeeded: 'Fullført'
-        term: Term
+        term: Søkeord
         uid: 'Uid'
         version: 'Versjon'
