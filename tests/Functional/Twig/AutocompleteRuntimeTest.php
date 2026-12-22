@@ -8,7 +8,6 @@ use Setono\SyliusMeilisearchPlugin\Twig\AutocompleteRuntime;
 use Symfony\Bundle\FrameworkBundle\Test\KernelTestCase;
 use Symfony\Component\Routing\RouterInterface;
 use Symfony\Contracts\Translation\LocaleAwareInterface;
-use Twig\Environment;
 
 final class AutocompleteRuntimeTest extends KernelTestCase
 {
@@ -32,10 +31,10 @@ final class AutocompleteRuntimeTest extends KernelTestCase
         self::assertInstanceOf(RouterInterface::class, $router);
         $router->getContext()->setParameter('_locale', 'en_US');
 
-        $twig = self::getContainer()->get('twig');
-        self::assertInstanceOf(Environment::class, $twig);
+        $runtime = self::getContainer()->get(AutocompleteRuntime::class);
+        self::assertInstanceOf(AutocompleteRuntime::class, $runtime);
 
-        $configuration = $twig->getRuntime(AutocompleteRuntime::class)->configuration();
+        $configuration = $runtime->configuration();
         self::assertSame(1, preg_match('#<script type="application/json" id="ssm-autocomplete-configuration">(.*)</script>#s', $configuration, $matches));
 
         /** @var array{translations: array<string, string>} $decoded */
