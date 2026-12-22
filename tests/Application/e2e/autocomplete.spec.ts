@@ -91,6 +91,48 @@ test.describe('autocomplete widget', () => {
         await expect(page).toHaveURL(/\/en_US\/search\?q=jeans\+%26\+co\+%231/);
     });
 
+    test('names its search field and buttons in the shop\'s language', async ({ page }) => {
+        await page.goto('/en_US/');
+
+        // autocomplete-js' own defaults would be "Submit" and "Clear"
+        const submit = page.locator('#autocomplete .aa-SubmitButton');
+        await expect(submit).toHaveAccessibleName('Search');
+        await expect(submit).toHaveAttribute('title', 'Search');
+        await expect(page.locator('#autocomplete .aa-Input')).toHaveAccessibleName('Search');
+
+        await page.locator('#autocomplete .aa-Input').fill('jeans');
+        const clear = page.locator('#autocomplete .aa-ClearButton');
+        await expect(clear).toBeVisible();
+        await expect(clear).toHaveAccessibleName('Clear search');
+        await expect(clear).toHaveAttribute('title', 'Clear search');
+    });
+
+    test('names the detached mode\'s buttons in the shop\'s language', async ({ page }) => {
+        // autocomplete-js switches to its detached mode at 680 px and below
+        await page.setViewportSize({ width: 400, height: 800 });
+        await page.goto('/en_US/');
+
+        const open = page.locator('#autocomplete .aa-DetachedSearchButton');
+        await expect(open).toHaveAttribute('title', 'Search');
+        await open.click();
+
+        await expect(page.locator('.aa-DetachedCancelButton')).toHaveText('Cancel');
+        await expect(page.locator('.aa-DetachedContainer .aa-SubmitButton')).toHaveAccessibleName('Search');
+    });
+
+    test('lets window.ssmAutocomplete override one text and keeps the plugin\'s translation of the others', async ({ page }) => {
+        await page.addInitScript(() => {
+            (window as unknown as { ssmAutocomplete: Record<string, unknown> }).ssmAutocomplete = {
+                translations: { clearButtonTitle: 'OVERRIDDEN' },
+            };
+        });
+        await page.goto('/en_US/');
+
+        await page.locator('#autocomplete .aa-Input').fill('jeans');
+        await expect(page.locator('#autocomplete .aa-ClearButton')).toHaveAttribute('title', 'OVERRIDDEN');
+        await expect(page.locator('#autocomplete .aa-SubmitButton')).toHaveAttribute('title', 'Search');
+    });
+
     test('lets window.ssmAutocomplete override the configuration', async ({ page }) => {
         // Injected before any page script runs, so it exists when autocomplete.js reads it.
         await page.addInitScript(() => {
