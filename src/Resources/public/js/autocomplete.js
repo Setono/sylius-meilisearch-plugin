@@ -26,6 +26,7 @@
      * @property {string} searchKey - Search-only Meilisearch API key.
      * @property {string} container - CSS selector the autocomplete mounts into.
      * @property {string} placeholder - Input placeholder text.
+     * @property {Object.<string, string>} translations - autocomplete-js' translations option (button titles, detached mode's texts), translated by the plugin.
      * @property {?string} searchPath - URL of the search results page (used by onSubmit and the see-all footer).
      * @property {?string} searchParameter - Query-string parameter carrying the search query.
      * @property {?string} seeAllLabel - Label for the "see all results" footer link.
@@ -186,6 +187,11 @@
         }
     }
 
-    // Spread order = user options win over ours, without mutating either object.
-    autocomplete({ ...autocompleteConfig, ...userConfig });
+    // Spread order = user options win over ours, without mutating either object. The translations merge per text,
+    // so a shop that overrides one of them keeps the plugin's translation of the others.
+    autocomplete({
+        ...autocompleteConfig,
+        ...userConfig,
+        translations: { ...configuration.translations, ...userConfig.translations },
+    });
 })();

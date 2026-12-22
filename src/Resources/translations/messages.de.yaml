@@ -1,5 +1,7 @@
 setono_sylius_meilisearch:
     autocomplete:
+        cancel: 'Abbrechen'
+        clear_search: 'Suche löschen'
         see_all_results: 'Alle Ergebnisse anzeigen'
     form:
         indexable:
@@ -106,7 +108,7 @@ setono_sylius_meilisearch:
         missing_on_server: 'Fehlt auf dem Server'
         no_indexes: No indexes
         number_of_documents: 'Dokumente'
-        search: Search
+        search: 'Suchen'
         search_placeholder: Search...
         search_results_for: 'Search results for'
         search_term_and_synonym: 'Search term and synonym'

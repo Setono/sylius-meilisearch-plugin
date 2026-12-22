@@ -508,6 +508,23 @@ Set `window.ssmAutocomplete` to override any [autocomplete-js](https://www.algol
 </script>
 ```
 
+The widget's own texts are translated in the shop's locale and passed to autocomplete-js as its `translations` option:
+
+| Text | autocomplete-js option | Translation key | English |
+|---|---|---|---|
+| The submit button's title, which also names the search field for screen readers | `submitButtonTitle` | `setono_sylius_meilisearch.ui.search` | Search |
+| The clear button's title | `clearButtonTitle` | `setono_sylius_meilisearch.autocomplete.clear_search` | Clear search |
+| The detached mode's cancel button | `detachedCancelButtonText` | `setono_sylius_meilisearch.autocomplete.cancel` | Cancel |
+| The detached mode's search button title | `detachedSearchButtonTitle` | `setono_sylius_meilisearch.ui.search` | Search |
+
+Change a text for every page in your app's translations, or per option in `window.ssmAutocomplete.translations`. The options you leave out keep the plugin's translation:
+
+```html
+<script>
+    window.ssmAutocomplete = { translations: { clearButtonTitle: 'Clear the search' } };
+</script>
+```
+
 > **Content Security Policy:** the default item templates are compiled with `new Function`, which requires `script-src 'unsafe-eval'`. If your CSP forbids that, supply your own `getSources` via `window.ssmAutocomplete` — that path never compiles a template, so no `'unsafe-eval'` is needed.
 
 ## Indexed attributes & options

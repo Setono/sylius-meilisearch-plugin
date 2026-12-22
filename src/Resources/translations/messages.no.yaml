@@ -1,5 +1,7 @@
 setono_sylius_meilisearch:
     autocomplete:
+        cancel: 'Avbryt'
+        clear_search: 'Tøm søkefeltet'
         see_all_results: 'Se alle resultater'
     form:
         indexable:

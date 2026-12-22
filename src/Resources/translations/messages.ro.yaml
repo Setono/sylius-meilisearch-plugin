@@ -1,5 +1,7 @@
 setono_sylius_meilisearch:
     autocomplete:
+        cancel: 'Anulează'
+        clear_search: 'Șterge căutarea'
         see_all_results: 'Vezi toate rezultatele'
     form:
         indexable:
@@ -106,7 +108,7 @@ setono_sylius_meilisearch:
         missing_on_server: 'Lipsește de pe server'
         no_indexes: No indexes
         number_of_documents: 'Documente'
-        search: Search
+        search: 'Caută'
         search_placeholder: Search...
         search_results_for: 'Search results for'
         search_term_and_synonym: 'Search term and synonym'
